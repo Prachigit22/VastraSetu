@@ -4,39 +4,91 @@ body { background-color: #fdf8f5; color: #333; }
 header {
     background: linear-gradient(135deg, #800020, #b22222);
     color: white;
-    text-align: center;
-    padding: 30px 20px;
+    padding: 25px 20px;
 }
-header h1 { font-size: 2.5rem; letter-spacing: 1px; }
-header p { margin-top: 8px; font-size: 1.1rem; color: #ffe4e1; }
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+header h1 { font-size: 2.2rem; }
+header p { color: #ffe4e1; font-size: 1rem; margin-top: 4px; }
+.cart-btn {
+    background: #ffd700;
+    color: #800020;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
 
 .ai-stylist-box {
-    max-width: 850px;
+    max-width: 900px;
     margin: 25px auto;
     background: white;
     border: 2px solid #daa520;
     border-radius: 15px;
-    padding: 25px;
-    box-shadow: 0 6px 18px rgba(128, 0, 32, 0.12);
+    padding: 22px;
+    box-shadow: 0 6px 18px rgba(128, 0, 32, 0.1);
     text-align: center;
 }
-.ai-stylist-box h2 { color: #800020; margin-bottom: 8px; font-size: 1.5rem; }
-.ai-stylist-box p { color: #666; margin-bottom: 18px; font-size: 0.95rem; }
-.ai-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-.ai-controls select, .ai-controls button { padding: 12px 18px; border-radius: 8px; font-size: 1rem; border: 1px solid #ccc; }
-.ai-btn { background: linear-gradient(135deg, #800020, #b22222); color: white; border: none !important; font-weight: bold; cursor: pointer; }
-.ai-btn:hover { opacity: 0.9; }
-.ai-result { margin-top: 18px; padding: 15px; background-color: #fff8e7; border-left: 5px solid #daa520; border-radius: 8px; text-align: left; display: none; line-height: 1.6; }
+.ai-stylist-box h2 { color: #800020; margin-bottom: 6px; }
+.ai-stylist-box p { color: #666; margin-bottom: 15px; font-size: 0.95rem; }
+.ai-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.ai-controls select, .ai-controls button { padding: 11px 16px; border-radius: 8px; font-size: 0.95rem; border: 1px solid #ccc; }
+.ai-btn { background: #800020; color: white; border: none !important; font-weight: bold; cursor: pointer; }
+.ai-result { margin-top: 15px; padding: 14px; background: #fff8e7; border-left: 5px solid #daa520; border-radius: 8px; text-align: left; display: none; line-height: 1.5; }
 
-.filter-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 25px 15px; }
-.filter-btn { padding: 10px 20px; border: 2px solid #800020; background-color: white; color: #800020; border-radius: 25px; cursor: pointer; font-weight: 600; }
-.filter-btn:hover, .filter-btn.active { background-color: #800020; color: white; }
+/* Clean Search & Dropdown Bar */
+.search-filter-bar {
+    max-width: 900px;
+    margin: 20px auto 30px;
+    padding: 0 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.search-filter-bar input, .search-filter-bar select {
+    flex: 1;
+    min-width: 240px;
+    padding: 12px 16px;
+    border: 2px solid #800020;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: white;
+}
 
-.saree-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; }
-.card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-.card-banner { height: 160px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.4rem; font-weight: bold; text-align: center; padding: 15px; }
-.card-body { padding: 20px; }
-.state-tag { display: inline-block; background: #ffe4e1; color: #800020; padding: 4px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; margin-bottom: 10px; }
-.card h3 { margin-bottom: 8px; color: #222; }
-.card p { font-size: 0.95rem; color: #555; line-height: 1.5; margin-bottom: 15px; }
-.price { font-size: 1.2rem; font-weight: bold; color: #800020; }
+/* Cards Grid */
+.saree-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+}
+.card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+.card-banner { height: 140px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; font-weight: bold; text-align: center; padding: 15px; }
+.card-body { padding: 18px; }
+.state-tag { display: inline-block; background: #ffe4e1; color: #800020; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; margin-bottom: 8px; }
+.card h3 { margin-bottom: 8px; color: #222; font-size: 1.15rem; }
+.card p { font-size: 0.9rem; color: #555; line-height: 1.4; margin-bottom: 14px; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: #fafafa; border-top: 1px solid #eee; }
+.price { font-size: 1.15rem; font-weight: bold; color: #800020; }
+.add-btn { background: #800020; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.add-btn:hover { background: #a00028; }
+
+/* Cart Modal */
+.cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; }
+.cart-box { background: white; width: 90%; max-width: 450px; border-radius: 12px; padding: 20px; }
+.cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.close-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
+.cart-items { max-height: 250px; overflow-y: auto; margin: 15px 0; line-height: 1.8; }
+.cart-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; padding-top: 12px; }
+.checkout-btn { background: #2e7d32; color: white; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; }
