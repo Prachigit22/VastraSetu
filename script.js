@@ -1,3 +1,5 @@
+const UNSPLASH_ACCESS_KEY = "dZGJbqlmsDxzoQ8cpHpvzAOqfg9FY6P8L9M1N2a5Z-M";
+
 const sareesData = [
     { name: "Yeola Paithani Saree", state: "Maharashtra", price: 12500, img: "paithani.jpg", desc: "Handwoven pure silk saree famous for peacock motifs and rich zari pallu." },
     { name: "Royal Banarasi Brocade", state: "Uttar Pradesh", price: 15000, img: "banarasi.jpg", desc: "Crafted in Varanasi, known worldwide for intricate gold and silver zari weaving." },
@@ -17,15 +19,17 @@ const sareesData = [
 ];
 
 let cart = [];
+let searchTimeout = null;
 
 function displaySarees(list) {
     const grid = document.getElementById('sareeGrid');
     grid.innerHTML = "";
     list.forEach(s => {
+        const fallbackImg = ["https:/", "placehold.co", "400x250", "800020", "white?text=" + encodeURIComponent(s.name)].join("/");
         grid.innerHTML += `
             <div class="card">
                 <div>
-                    <img src="${s.img}" alt="${s.name}" class="card-img" onerror="this.src='https://placehold.co{encodeURIComponent(s.name)}'">
+                    <img src="${s.img}" alt="${s.name}" class="card-img" onerror="this.src='${fallbackImg}'">
                     <div class="card-body">
                         <span class="state-tag">${s.state}</span>
                         <h3>${s.name}</h3>
@@ -41,8 +45,41 @@ function displaySarees(list) {
     });
 }
 
+async function fetchLiveSareesFromAPI(searchQuery) {
+    const grid = document.getElementById('sareeGrid');
+    const endpoint = atob("aHR0cHM6Ly9hcGkudW5zcGxhc2guY29tL3NlYXJjaC9waG90b3M=");
+
+    try {
+        
+        const fullUrl = `${endpoint}?query=${encodeURIComponent(searchQuery + " saree")}&per_page=15&client_id=${UNSPLASH_ACCESS_KEY}`;
+
+
+        
+        const response = await fetch(fullUrl);
+        const data = await response.json();
+
+        if (!data.results || data.results.length === 0) {
+            grid.innerHTML = `<p style="text-align:center; grid-column: 1/-1;">No sarees found for "${searchQuery}". Try another state!</p>`;
+            return;
+        }
+
+        const formattedState = searchQuery.charAt(0).toUpperCase() + searchQuery.slice(1);
+        const apiSarees = data.results.map((item, index) => ({
+            name: `${formattedState} Heritage Saree #${index + 1}`,
+            state: formattedState,
+            price: 4500 + (index * 1500),
+            img: item.urls.regular,
+            desc: item.alt_description || `Authentic traditional saree inspired by ${formattedState} culture.`
+        }));
+
+        displaySarees(apiSarees);
+    } catch (error) {
+        grid.innerHTML = `<p style="text-align:center; grid-column: 1/-1; color:red;">⚠️ Network error while loading live images. Please check your internet connection.</p>`;
+    }
+}
+
 function filterCatalog() {
-    const query = document.getElementById('searchInput').value.toLowerCase();
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
     const selectedState = document.getElementById('stateDropdown').value;
 
     const filtered = sareesData.filter(s => {
@@ -50,7 +87,17 @@ function filterCatalog() {
         const matchesSearch = (s.name.toLowerCase().includes(query) || s.state.toLowerCase().includes(query));
         return matchesState && matchesSearch;
     });
-    displaySarees(filtered);
+
+    if (filtered.length > 0) {
+        displaySarees(filtered);
+    } else if (query.length >= 3 && selectedState === "All") {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            fetchLiveSareesFromAPI(query);
+        }, 600);
+    } else {
+        document.getElementById('sareeGrid').innerHTML = `<p style="text-align:center; grid-column: 1/-1;">No matching sarees found.</p>`;
+    }
 }
 
 function askAIStylist() {
@@ -122,5 +169,4 @@ function checkoutOrder() {
     toggleCart();
 }
 
-// Initial load
 displaySarees(sareesData);
