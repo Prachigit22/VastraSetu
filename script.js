@@ -1,19 +1,19 @@
 const sareesData = [
-    { name: "Yeola Paithani Saree", state: "Maharashtra", price: 12500, banner: "Paithani Silk", bg: "linear-gradient(45deg, #6a0dad, #ff8c00)", desc: "Handwoven pure silk saree famous for peacock motifs and rich zari pallu." },
-    { name: "Royal Banarasi Brocade", state: "Uttar Pradesh", price: 15000, banner: "Banarasi Silk", bg: "linear-gradient(45deg, #b22222, #daa520)", desc: "Crafted in Varanasi, known worldwide for intricate gold and silver zari weaving." },
-    { name: "Kanchipuram Temple Silk", state: "Tamil Nadu", price: 18000, banner: "Kanjeevaram", bg: "linear-gradient(45deg, #006400, #ffd700)", desc: "Pure mulberry silk with contrasting borders inspired by South Indian temples." },
-    { name: "Traditional Bengali Tant", state: "West Bengal", price: 2800, banner: "Tant Cotton", bg: "linear-gradient(45deg, #dc143c, #ff7f50)", desc: "Crisp, lightweight, and breathable handloom cotton saree ideal for pujas." },
-    { name: "Double Ikat Patola", state: "Gujarat", price: 25000, banner: "Patan Patola", bg: "linear-gradient(45deg, #ff1493, #00ced1)", desc: "Masterpiece handwoven silk from Patan featuring vibrant geometric patterns." },
-    { name: "Jaipuri Bandhani Silk", state: "Rajasthan", price: 6500, banner: "Bandhani & Leheriya", bg: "linear-gradient(45deg, #e91e63, #ff9800)", desc: "Vibrant tie-and-dye heritage saree featuring intricate dots and wave patterns." },
-    { name: "Traditional Kasavu Handloom", state: "Kerala", price: 3500, banner: "Kerala Kasavu", bg: "linear-gradient(45deg, #b8860b, #daa520)", desc: "Elegant cream pure cotton saree adorned with rich golden zari borders." },
-    { name: "Royal Mysore Crepe Silk", state: "Karnataka", price: 16500, banner: "Mysore Silk", bg: "linear-gradient(45deg, #4b0082, #ffd700)", desc: "Luxurious, smooth-draping pure silk saree woven with 100% pure gold zari." },
-    { name: "Sambalpuri Handloom Ikat", state: "Odisha", price: 7200, banner: "Sambalpuri Ikat", bg: "linear-gradient(45deg, #8b0000, #2f4f4f)", desc: "Famous for traditional motifs like shankha (shell), chakra, and phula." },
-    { name: "Golden Muga Silk Saree", state: "Assam", price: 19500, banner: "Assam Muga Silk", bg: "linear-gradient(45deg, #d4af37, #8b4513)", desc: "Rare, naturally golden-hued silk exclusive to Assam known for durability." },
-    { name: "Chanderi Silk Cotton", state: "Madhya Pradesh", price: 5400, banner: "Chanderi Weave", bg: "linear-gradient(45deg, #008080, #ffa07a)", desc: "Sheer texture, light weight, and glossy transparency fit for royalty." },
-    { name: "Pochampally Ikat Silk", state: "Telangana", price: 8900, banner: "Pochampally Ikat", bg: "linear-gradient(45deg, #191970, #ff6347)", desc: "Intricate geometric tie-and-dye patterns woven in Bhoodan Pochampally." },
-    { name: "Bhagalpuri Tussar Silk", state: "Bihar", price: 4800, banner: "Bhagalpuri Tussar", bg: "linear-gradient(45deg, #a0522d, #deb887)", desc: "Known as the Queen of all fabrics for its rich natural texture and comfort." },
-    { name: "Kosa Tribal Silk Saree", state: "Chhattisgarh", price: 7800, banner: "Kosa Silk", bg: "linear-gradient(45deg, #556b2f, #cd853f)", desc: "Handcrafted sturdy silk famous for its earthy tones and natural sheen." },
-    { name: "Kashmiri Sozni Embroidered", state: "Jammu & Kashmir", price: 14000, banner: "Kashmiri Craft", bg: "linear-gradient(45deg, #800000, #4682b4)", desc: "Fine silk saree adorned with delicate needlework inspired by Chinar leaves." }
+    { name: "Yeola Paithani Saree", state: "Maharashtra", price: 12500, img: "paithani.jpg", desc: "Handwoven pure silk saree famous for peacock motifs and rich zari pallu." },
+    { name: "Royal Banarasi Brocade", state: "Uttar Pradesh", price: 15000, img: "banarasi.jpg", desc: "Crafted in Varanasi, known worldwide for intricate gold and silver zari weaving." },
+    { name: "Kanchipuram Temple Silk", state: "Tamil Nadu", price: 18000, img: "kanjeevaram.jpg", desc: "Pure mulberry silk with contrasting borders inspired by South Indian temples." },
+    { name: "Traditional Bengali Tant", state: "West Bengal", price: 2800, img: "tant.jpg", desc: "Crisp, lightweight, and breathable handloom cotton saree ideal for pujas." },
+    { name: "Double Ikat Patola", state: "Gujarat", price: 25000, img: "patola.jpg", desc: "Masterpiece handwoven silk from Patan featuring vibrant geometric patterns." },
+    { name: "Jaipuri Bandhani Silk", state: "Rajasthan", price: 6500, img: "bandhani.jpg", desc: "Vibrant tie-and-dye heritage saree featuring intricate dots and wave patterns." },
+    { name: "Traditional Kasavu Handloom", state: "Kerala", price: 3500, img: "kasavu.jpg", desc: "Elegant cream pure cotton saree adorned with rich golden zari borders." },
+    { name: "Royal Mysore Crepe Silk", state: "Karnataka", price: 16500, img: "mysore.jpg", desc: "Luxurious, smooth-draping pure silk saree woven with 100% pure gold zari." },
+    { name: "Sambalpuri Handloom Ikat", state: "Odisha", price: 7200, img: "sambalpuri.jpg", desc: "Famous for traditional motifs like shankha (shell), chakra, and phula." },
+    { name: "Golden Muga Silk Saree", state: "Assam", price: 19500, img: "muga.jpg", desc: "Rare, naturally golden-hued silk exclusive to Assam known for durability." },
+    { name: "Chanderi Silk Cotton", state: "Madhya Pradesh", price: 5400, img: "chanderi.jpg", desc: "Sheer texture, light weight, and glossy transparency fit for royalty." },
+    { name: "Pochampally Ikat Silk", state: "Telangana", price: 8900, img: "pochampally.jpg", desc: "Intricate geometric tie-and-dye patterns woven in Bhoodan Pochampally." },
+    { name: "Bhagalpuri Tussar Silk", state: "Bihar", price: 4800, img: "bhagalpuri.jpg", desc: "Known as the Queen of all fabrics for its rich natural texture and comfort." },
+    { name: "Kosa Tribal Silk Saree", state: "Chhattisgarh", price: 7800, img: "kosa.jpg", desc: "Handcrafted sturdy silk famous for its earthy tones and natural sheen." },
+    { name: "Kashmiri Sozni Embroidered", state: "Jammu & Kashmir", price: 14000, img: "kashmiri.jpg", desc: "Fine silk saree adorned with delicate needlework inspired by Chinar leaves." }
 ];
 
 let cart = [];
@@ -25,7 +25,7 @@ function displaySarees(list) {
         grid.innerHTML += `
             <div class="card">
                 <div>
-                    <div class="card-banner" style="background: ${s.bg};">${s.banner}</div>
+                    <img src="${s.img}" alt="${s.name}" class="card-img" onerror="this.src='https://placehold.co{encodeURIComponent(s.name)}'">
                     <div class="card-body">
                         <span class="state-tag">${s.state}</span>
                         <h3>${s.name}</h3>

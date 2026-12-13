@@ -74,7 +74,7 @@ header p { color: #ffe4e1; font-size: 1rem; margin-top: 4px; }
     padding: 0 20px;
 }
 .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
-.card-banner { height: 140px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; font-weight: bold; text-align: center; padding: 15px; }
+.card-img { width: 100%; height: 220px; object-fit: cover; display: block; }
 .card-body { padding: 18px; }
 .state-tag { display: inline-block; background: #ffe4e1; color: #800020; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; margin-bottom: 8px; }
 .card h3 { margin-bottom: 8px; color: #222; font-size: 1.15rem; }
