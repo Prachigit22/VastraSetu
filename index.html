@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VastraSetu - AI-Powered Sarees of India</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>✨ VastraSetu ✨</h1>
+        <p>Discover Authentic Traditional Sarees from Every State of India</p>
+    </header>
+
+    <!-- AI Saree Stylist Section -->
+    <section class="ai-stylist-box">
+        <h2>🤖 AI Saree Stylist</h2>
+        <p>Tell our AI your occasion and budget for an instant recommendation!</p>
+        <div class="ai-controls">
+            <select id="occasionSelect">
+                <option value="">-- Select Occasion --</option>
+                <option value="wedding">Grand Wedding / Bridal</option>
+                <option value="festival">Festival / Puja</option>
+                <option value="casual">Daily / Office Wear</option>
+            </select>
+            <select id="budgetSelect">
+                <option value="">-- Select Budget --</option>
+                <option value="low">Under ₹5,000</option>
+                <option value="medium">₹5,000 – ₹15,000</option>
+                <option value="high">Above ₹15,000 (Royal Silk)</option>
+            </select>
+            <button class="ai-btn" onclick="askAIStylist()">✨ Ask AI Stylist</button>
+        </div>
+        <div class="ai-result" id="aiResult"></div>
+    </section>
+
+    <!-- State Filter Buttons -->
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterSarees('All', this)">All States</button>
+        <button class="filter-btn" onclick="filterSarees('Maharashtra', this)">Maharashtra</button>
+        <button class="filter-btn" onclick="filterSarees('Uttar Pradesh', this)">Uttar Pradesh</button>
+        <button class="filter-btn" onclick="filterSarees('Tamil Nadu', this)">Tamil Nadu</button>
+        <button class="filter-btn" onclick="filterSarees('West Bengal', this)">West Bengal</button>
+        <button class="filter-btn" onclick="filterSarees('Gujarat', this)">Gujarat</option>
+    </div>
+
+    <!-- Saree Cards Container -->
+    <div class="saree-grid" id="sareeGrid">
+        <div class="card" data-state="Maharashtra">
+            <div class="card-banner" style="background: linear-gradient(45deg, #6a0dad, #ff8c00);">Paithani Silk</div>
+            <div class="card-body">
+                <span class="state-tag">Maharashtra</span>
+                <h3>Yeola Paithani Saree</h3>
+                <p>Handwoven pure silk saree famous for its peacock motifs and rich zari pallu from Yeola.</p>
+                <div class="price">₹12,500</div>
+            </div>
+        </div>
+
+        <div class="card" data-state="Uttar Pradesh">
+            <div class="card-banner" style="background: linear-gradient(45deg, #b22222, #daa520);">Banarasi Silk</div>
+            <div class="card-body">
+                <span class="state-tag">Uttar Pradesh</span>
+                <h3>Royal Banarasi Brocade</h3>
+                <p>Crafted in Varanasi, known worldwide for intricate gold and silver zari weaving.</p>
+                <div class="price">₹15,000</div>
+            </div>
+        </div>
+
+        <div class="card" data-state="Tamil Nadu">
+            <div class="card-banner" style="background: linear-gradient(45deg, #006400, #ffd700);">Kanjeevaram</div>
+            <div class="card-body">
+                <span class="state-tag">Tamil Nadu</span>
+                <h3>Kanchipuram Temple Silk</h3>
+                <p>Woven from pure mulberry silk with contrasting borders inspired by temple architecture.</p>
+                <div class="price">₹18,000</div>
+            </div>
+        </div>
+
+        <div class="card" data-state="West Bengal">
+            <div class="card-banner" style="background: linear-gradient(45deg, #dc143c, #f5f5dc); color:#222;">Tant Cotton</div>
+            <div class="card-body">
+                <span class="state-tag">West Bengal</span>
+                <h3>Traditional Bengali Tant</h3>
+                <p>Crisp, lightweight, and breathable handloom cotton saree ideal for festive occasions.</p>
+                <div class="price">₹2,800</div>
+            </div>
+        </div>
+
+        <div class="card" data-state="Gujarat">
+            <div class="card-banner" style="background: linear-gradient(45deg, #ff1493, #00ced1);">Patan Patola</div>
+            <div class="card-body">
+                <span class="state-tag">Gujarat</span>
+                <h3>Double Ikat Patola</h3>
+                <p>Masterpiece handwoven silk saree from Patan featuring vibrant geometric patterns.</p>
+                <div class="price">₹25,000</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
