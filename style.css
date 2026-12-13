@@ -1,0 +1,42 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background-color: #fdf8f5; color: #333; }
+
+header {
+    background: linear-gradient(135deg, #800020, #b22222);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+header h1 { font-size: 2.5rem; letter-spacing: 1px; }
+header p { margin-top: 8px; font-size: 1.1rem; color: #ffe4e1; }
+
+.ai-stylist-box {
+    max-width: 850px;
+    margin: 25px auto;
+    background: white;
+    border: 2px solid #daa520;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(128, 0, 32, 0.12);
+    text-align: center;
+}
+.ai-stylist-box h2 { color: #800020; margin-bottom: 8px; font-size: 1.5rem; }
+.ai-stylist-box p { color: #666; margin-bottom: 18px; font-size: 0.95rem; }
+.ai-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.ai-controls select, .ai-controls button { padding: 12px 18px; border-radius: 8px; font-size: 1rem; border: 1px solid #ccc; }
+.ai-btn { background: linear-gradient(135deg, #800020, #b22222); color: white; border: none !important; font-weight: bold; cursor: pointer; }
+.ai-btn:hover { opacity: 0.9; }
+.ai-result { margin-top: 18px; padding: 15px; background-color: #fff8e7; border-left: 5px solid #daa520; border-radius: 8px; text-align: left; display: none; line-height: 1.6; }
+
+.filter-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 25px 15px; }
+.filter-btn { padding: 10px 20px; border: 2px solid #800020; background-color: white; color: #800020; border-radius: 25px; cursor: pointer; font-weight: 600; }
+.filter-btn:hover, .filter-btn.active { background-color: #800020; color: white; }
+
+.saree-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; }
+.card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.card-banner { height: 160px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.4rem; font-weight: bold; text-align: center; padding: 15px; }
+.card-body { padding: 20px; }
+.state-tag { display: inline-block; background: #ffe4e1; color: #800020; padding: 4px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; margin-bottom: 10px; }
+.card h3 { margin-bottom: 8px; color: #222; }
+.card p { font-size: 0.95rem; color: #555; line-height: 1.5; margin-bottom: 15px; }
+.price { font-size: 1.2rem; font-weight: bold; color: #800020; }
